@@ -1,0 +1,62 @@
+{
+  "selected": [
+    {
+      "name": "Golder",
+      "repo": "golder",
+      "hard_part": "Your own Telegram account as an encrypted drive. Files are split into 32 MB pieces and sealed with AES-256-GCM on the device. The channel is an append-only log, so a half-finished upload never shows up as a file and a lost index rebuilds itself.",
+      "stack": "Python, WebDAV, rclone, SQLite, Android",
+      "site": "https://github.com/Gauravtiwari31/golder/releases/latest",
+      "site_label": "download"
+    },
+    {
+      "name": "Lastseat",
+      "repo": "Race-proof",
+      "hard_part": "50 people hit Join on one last seat and exactly one wins. Every rule is enforced by Postgres in one transaction: conditional `UPDATE`, idempotency keys with savepoints, SSE from a transactional outbox with `NOTIFY` fan-out. Runs as 2 API replicas behind Caddy, with load, chaos and query-plan reports.",
+      "stack": "TypeScript, Fastify, PostgreSQL, Docker",
+      "site": "https://lastseat-b4mi.onrender.com"
+    },
+    {
+      "name": "Writ",
+      "repo": "writ",
+      "hard_part": "Passkey-signed spending limits for AI agents. Every payment runs a two-key saga on PayPal (policy, authorize, independent verify, capture or void) with recovery, and each purchase gets a hash-chained evidence record used to answer disputes.",
+      "stack": "TypeScript monorepo, Fastify, Next.js, PostgreSQL"
+    },
+    {
+      "name": "NabhSetu",
+      "repo": "NabhSetu",
+      "hard_part": "Near-real-time airfare price index for India (SIH 2026). Compliance gate before any collector, scheduler and workers on a Postgres job queue, immutable observations with SHA-256 provenance, versioned index series served over an authenticated `/v1` API.",
+      "stack": "Python, FastAPI, PostgreSQL / TimescaleDB, Playwright, Docker",
+      "site": "https://nabhsetu-tarang-frontend.onrender.com"
+    },
+    {
+      "name": "Countersign",
+      "repo": "CounterSign",
+      "hard_part": "Brand-compliance engine: deterministic rules in ~6 ms, hybrid retrieval (Postgres full-text + pgvector fused with RRF), cited quotes verified in code, role-gated review with a tamper-evident audit trail.",
+      "stack": "Python, FastAPI, PostgreSQL, pgvector, Docker",
+      "site": "https://countersign.notwork.world"
+    },
+    {
+      "name": "Gatekeeper",
+      "repo": "caspian-gatekeeper",
+      "hard_part": "Human-approval service for autonomous agents: risk-scores an action, then escalates across Telegram, Discord and email until a human answers, and reports who decided where.",
+      "stack": "Python, FastAPI"
+    },
+    {
+      "name": "Entity resolution, ML Challenge 2026",
+      "repo": "Ship_It_Friday_amazon_MLC_26",
+      "hard_part": "Blocking, learned retrieval and cascaded LightGBM + cross-encoder matching; macro F0.5 0.987.",
+      "stack": "Python, LightGBM, AWS"
+    }
+  ],
+  "more": [
+    { "name": "Triage", "repo": "triage", "note": "incident management and a public status page", "site": "https://triage-dc69.onrender.com" },
+    { "name": "DoAll", "repo": "DoAll", "note": "to-do app, NestJS + MongoDB API, React Native", "site": "https://doall.notwork.world" },
+    { "name": "SyllabusOS", "repo": "SyllabusOS", "note": "study planner on Postgres + Prisma", "site": "https://syllabus-os-gh-cc.vercel.app" },
+    { "name": "HiperPulse", "repo": "HiperPulse", "note": "heart rate from an ordinary camera", "site": "https://hiperpulse-mhj6j.ondigitalocean.app" },
+    { "name": "CalSci", "repo": "CalSci", "note": "offline scientific calculator and CAS", "site": "https://calsci.gauravt9431.workers.dev" },
+    { "name": "Nirnay", "repo": "Nirnay", "note": "PID tuning bench that AI agents can read", "site": "https://gauravtiwari31.github.io/Nirnay/" },
+    { "name": "Airwave", "repo": "airwave", "note": "YouTube release bot on Cloudflare Workers", "site": "https://airwave.gauravt9431.workers.dev" },
+    { "name": "Except Mummy", "repo": "except-mummy", "note": "a browser game about not looking at your phone", "site": "https://play.notwork.world" },
+    { "name": "Network Security Framework", "repo": "AI-Powered-Network-Security-Framework", "note": "7-layer packet inspection on Linux and Windows" }
+  ]
+}
