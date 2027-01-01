@@ -53,7 +53,7 @@
     { "name": "Triage", "repo": "triage", "note": "incident management and a public status page", "site": "https://triage-dc69.onrender.com", "check": "https://triage-dc69.onrender.com/api/v1/health" },
     { "name": "DoAll", "repo": "DoAll", "note": "to-do app, NestJS + MongoDB API, React Native", "site": "https://doall.notwork.world" },
     { "name": "SyllabusOS", "repo": "SyllabusOS", "note": "study planner on Postgres + Prisma", "site": "https://syllabus-os-gh-cc.vercel.app" },
-    { "name": "HiperPulse", "repo": "HiperPulse", "note": "heart rate from an ordinary camera", "site": "https://hiperpulse-mhj6j.ondigitalocean.app" },
+    { "name": "HiperPulse", "repo": "HiperPulse", "note": "heart rate from an ordinary camera", "site": "https://hiperpulse-ry1s.onrender.com" },
     { "name": "CalSci", "repo": "CalSci", "note": "offline scientific calculator and CAS", "site": "https://calsci.gauravt9431.workers.dev" },
     { "name": "Nirnay", "repo": "Nirnay", "note": "PID tuning bench that AI agents can read", "site": "https://gauravtiwari31.github.io/Nirnay/" },
     { "name": "Airwave", "repo": "airwave", "note": "YouTube release bot on Cloudflare Workers", "site": "https://airwave.gauravt9431.workers.dev" },

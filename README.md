@@ -40,7 +40,7 @@ B.Tech Electronics Engineering, RGIPT (2028) · CS Minor, IIT Mandi · Co-Head, 
 - [**Triage**](https://github.com/Gauravtiwari31/triage): incident management and a public status page · [live ↗](https://triage-dc69.onrender.com)
 - [**DoAll**](https://github.com/Gauravtiwari31/DoAll): to-do app, NestJS + MongoDB API, React Native · [live ↗](https://doall.notwork.world)
 - [**SyllabusOS**](https://github.com/Gauravtiwari31/SyllabusOS): study planner on Postgres + Prisma · [live ↗](https://syllabus-os-gh-cc.vercel.app)
-- [**HiperPulse**](https://github.com/Gauravtiwari31/HiperPulse): heart rate from an ordinary camera · [live ↗](https://hiperpulse-mhj6j.ondigitalocean.app)
+- [**HiperPulse**](https://github.com/Gauravtiwari31/HiperPulse): heart rate from an ordinary camera · [live ↗](https://hiperpulse-ry1s.onrender.com)
 - [**CalSci**](https://github.com/Gauravtiwari31/CalSci): offline scientific calculator and CAS · [live ↗](https://calsci.gauravt9431.workers.dev)
 - [**Nirnay**](https://github.com/Gauravtiwari31/Nirnay): PID tuning bench that AI agents can read · [live ↗](https://gauravtiwari31.github.io/Nirnay/)
 - [**Airwave**](https://github.com/Gauravtiwari31/airwave): YouTube release bot on Cloudflare Workers · [live ↗](https://airwave.gauravt9431.workers.dev)
