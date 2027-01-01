@@ -16,7 +16,7 @@ B.Tech Electronics Engineering, RGIPT (2028) · CS Minor, IIT Mandi · Co-Head, 
 <!-- stats:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" alt="demos online: 11/11, PRs merged: 10, Golder stars: 29, seats oversold: 0" width="100%">
+  <img src="assets/stats-light.svg" alt="demos online: 11, PRs merged: 10, Golder stars: 29, seats oversold: 0" width="100%">
 </picture>
 <!-- stats:end -->
 

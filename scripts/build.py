@@ -133,7 +133,7 @@ def fetch(url: str, timeout: int, token: str | None = None):
 
 def is_up(url: str) -> bool:
     """Free hosts sleep when idle, so allow slow starts and a few tries."""
-    for attempt in range(4):
+    for attempt in range(3):
         if attempt:
             time.sleep(15)
         try:
@@ -173,13 +173,14 @@ def main() -> None:
     offline = "--offline" in sys.argv
     projects = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
     everything = projects["selected"] + projects["more"]
-    sites = [p["site"] for p in everything if "site" in p]
+    # "check" is an optional health URL, for sites whose page loads even when the API behind it is down.
+    checks = {p["site"]: p.get("check", p["site"]) for p in everything if "site" in p}
 
     if offline:
-        up = dict.fromkeys(sites, True)
+        up = dict.fromkeys(checks, True)
     else:
-        with ThreadPoolExecutor(8) as pool:
-            up = dict(zip(sites, pool.map(is_up, sites)))
+        with ThreadPoolExecutor(16) as pool:
+            up = dict(zip(checks, pool.map(is_up, checks.values())))
     for site, ok in up.items():
         print("up  " if ok else "DOWN", site)
 
@@ -195,7 +196,7 @@ def main() -> None:
 
     demos = [p["site"] for p in everything if "site" in p and p.get("site_label") != "download"]
     board = [
-        (f"{sum(up[s] for s in demos)}/{len(demos)}", "demos online", False),
+        (str(sum(up[s] for s in demos)), "demos online", False),
         (str(stats["merged"]), "PRs merged", False),
         (str(stats["stars"]), "Golder stars", False),
         ("0", "seats oversold", True),

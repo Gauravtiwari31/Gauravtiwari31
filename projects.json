@@ -26,7 +26,8 @@
       "repo": "NabhSetu",
       "hard_part": "Near-real-time airfare price index for India (SIH 2026). Compliance gate before any collector, scheduler and workers on a Postgres job queue, immutable observations with SHA-256 provenance, versioned index series served over an authenticated `/v1` API.",
       "stack": "Python, FastAPI, PostgreSQL / TimescaleDB, Playwright, Docker",
-      "site": "https://nabhsetu-tarang-frontend.onrender.com"
+      "site": "https://nabhsetu-tarang-frontend.onrender.com",
+      "check": "https://nabhsetu-tarang.onrender.com/healthz"
     },
     {
       "name": "Countersign",
@@ -49,7 +50,7 @@
     }
   ],
   "more": [
-    { "name": "Triage", "repo": "triage", "note": "incident management and a public status page", "site": "https://triage-dc69.onrender.com" },
+    { "name": "Triage", "repo": "triage", "note": "incident management and a public status page", "site": "https://triage-dc69.onrender.com", "check": "https://triage-dc69.onrender.com/api/v1/health" },
     { "name": "DoAll", "repo": "DoAll", "note": "to-do app, NestJS + MongoDB API, React Native", "site": "https://doall.notwork.world" },
     { "name": "SyllabusOS", "repo": "SyllabusOS", "note": "study planner on Postgres + Prisma", "site": "https://syllabus-os-gh-cc.vercel.app" },
     { "name": "HiperPulse", "repo": "HiperPulse", "note": "heart rate from an ordinary camera", "site": "https://hiperpulse-mhj6j.ondigitalocean.app" },
