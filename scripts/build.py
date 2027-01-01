@@ -1,4 +1,4 @@
-"""Builds the profile: re-runs the race, checks every live link and redraws the artwork.
+"""Builds the profile: runs the race, checks every live link and redraws the artwork.
 
 Standard library only. Edit projects.json to change the project lists.
 
@@ -13,11 +13,15 @@ import json
 import os
 import random
 import re
+import sqlite3
 import sys
+import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,6 +58,41 @@ def dots(text: str) -> tuple[list[tuple[int, int]], int]:
         lit += [(x + c, r) for r, row in enumerate(rows) for c, bit in enumerate(row) if bit == "1"]
         x += len(rows[0]) + 1
     return lit, x - 1
+
+
+def race() -> tuple[int, int]:
+    """Send RACERS threads at a one-seat team at the same moment. Returns the winner and the seats oversold.
+
+    Each thread has its own SQLite connection and runs the conditional UPDATE shown on the banner.
+    """
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "race.db"
+
+        def connect():
+            return closing(sqlite3.connect(path, timeout=60, isolation_level=None))
+
+        with connect() as db:
+            db.execute("CREATE TABLE teams (id INTEGER PRIMARY KEY, member_count INTEGER, max_size INTEGER)")
+            db.execute("INSERT INTO teams VALUES (1, 0, 1)")
+
+        gate = threading.Barrier(RACERS)
+
+        def join(request: int) -> tuple[int, int]:
+            with connect() as db:
+                gate.wait(60)
+                update = db.execute("UPDATE teams SET member_count = member_count + 1 WHERE id = ? AND member_count < max_size", (1,))
+                return request, update.rowcount
+
+        requests = random.sample(range(1, RACERS + 1), RACERS)  # no request gets a head start
+        with ThreadPoolExecutor(RACERS) as pool:
+            results = list(pool.map(join, requests))
+        with connect() as db:
+            members, seats = db.execute("SELECT member_count, max_size FROM teams WHERE id = 1").fetchone()
+
+    winners = [request for request, rows in results if rows == 1]
+    if len(winners) != 1:
+        raise SystemExit(f"expected one winner, got {winners}")
+    return winners[0], members - seats
 
 
 def hero(theme: str, winner: int) -> str:
@@ -194,16 +233,16 @@ def main() -> None:
             print("GitHub API:", error)
     cache.write_text(json.dumps(stats) + "\n", encoding="utf-8", newline="\n")
 
+    winner, oversold = race()
     demos = [p["site"] for p in everything if "site" in p and p.get("site_label") != "download"]
     board = [
         (str(sum(up[s] for s in demos)), "demos online", False),
         (str(stats["merged"]), "PRs merged", False),
         (str(stats["stars"]), "Golder stars", False),
-        ("0", "seats oversold", True),
+        (str(oversold), "seats oversold", True),
     ]
 
     today = dt.datetime.now(dt.timezone.utc).date()
-    winner = random.Random(today.isoformat()).randint(1, RACERS)
     for theme in THEMES:
         (ROOT / "assets" / f"hero-{theme}.svg").write_text(hero(theme, winner), encoding="utf-8", newline="\n")
         (ROOT / "assets" / f"stats-{theme}.svg").write_text(tiles(theme, board), encoding="utf-8", newline="\n")
@@ -229,7 +268,8 @@ def main() -> None:
     readme = replace(
         readme,
         "checked",
-        f"<sub>Once a day a script re-runs the race above and tests every live link. Last run: {today.day} {today:%B %Y}, won by request #{winner}. "
+        f"<sub>Once a day a script sends {RACERS} threads at one seat in a SQLite table, using the query above, and tests every live link. "
+        f"Last run: {today.day} {today:%B %Y}, won by request #{winner}. "
         "A link that stops working is dropped until it comes back. [How it works](scripts/build.py)</sub>",
     )
     path.write_text(readme, encoding="utf-8", newline="\n")
