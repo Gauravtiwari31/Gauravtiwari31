@@ -45,7 +45,7 @@
     {
       "name": "Entity resolution, ML Challenge 2026",
       "repo": "Ship_It_Friday_amazon_MLC_26",
-      "hard_part": "Blocking, learned retrieval and cascaded LightGBM + cross-encoder matching; macro F0.5 0.987.",
+      "hard_part": "Rank 344 of 29,000+ teams. Blocking, learned retrieval and cascaded LightGBM + cross-encoder matching; macro F0.5 0.987.",
       "stack": "Python, LightGBM, AWS"
     }
   ],
