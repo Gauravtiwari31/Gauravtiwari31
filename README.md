@@ -9,7 +9,7 @@
 
 Backend and distributed-systems engineer. I build services that stay correct under concurrency: invariants enforced in Postgres, idempotent APIs, payment sagas, transactional outboxes, and tests that prove the race is handled.
 
-B.Tech Electronics Engineering, RGIPT (2028) · CS Minor, IIT Mandi · Co-Head, IEEE Student Branch, RGIPT
+B.Tech Electronics Engineering, RGIPT (2028) · CS Minor, IIT Mandi · Co-Head, IEEE Student Branch, RGIPT (2025–26)
 
 [LinkedIn](https://www.linkedin.com/in/gaurav-tiwari-31082005gt/) · [Portfolio](https://portfolio-c5yw.vercel.app) · [Email](mailto:gauravt9431@gmail.com)
 
