@@ -3,7 +3,7 @@
 <!-- hero:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" alt="Gaurav Tiwari. 50 requests race for one seat: request 28 gets it, 49 are refused." width="100%">
+  <img src="assets/hero-light.svg" alt="Gaurav Tiwari. 50 requests race for one seat: request 32 gets it, 49 are refused." width="100%">
 </picture>
 <!-- hero:end -->
 
@@ -69,5 +69,5 @@ B.Tech Electronics Engineering, RGIPT (2028) · CS Minor, IIT Mandi · Co-Head, 
 - **Infra:** Docker, Caddy, Prometheus, Grafana, GitHub Actions, AWS, Render, Vercel
 
 <!-- checked:start -->
-<sub>Once a day a script sends 50 threads at one seat in a SQLite table, using the query above, and tests every live link. Last run: 1 January 2027, won by request #28. A link that stops working is dropped until it comes back. [How it works](scripts/build.py)</sub>
+<sub>Once a day a script sends 50 threads at one seat in a SQLite table, using the query above, and tests every live link. Last run: 2 January 2027, won by request #32. A link that stops working is dropped until it comes back. [How it works](scripts/build.py)</sub>
 <!-- checked:end -->
